@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Obligatorio para que Bootstrap adapta el diseño a celulares y tabletas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estructura Base Bootstrap</title>
+
+  <!-- 1. ENLACE A LOS ESTILOS DE BOOTSTRAP (CSS) -->
+  <!-- Esto descarga todas las clases visuales (colores, columnas, botones, márgenes) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<!-- 'bg-light' pone un fondo gris muy suave a toda la página -->
+<body class="bg-light">
+
+  <!-- 1. HEADER Y NAV (Barra de navegación superior)                        -->
+  
+  <header>
+    <!-- 'navbar': activa el componente barra de navegación de Bootstrap -->
+    <!-- 'navbar-expand-md': hace que en pantallas medianas (md) o grandes se vea horizontal, y en celular se colapse en un botón hamburguesa -->
+    <!-- 'navbar-dark bg-dark': texto claro sobre fondo oscuro -->
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+      
+      <!-- 'container': centra el contenido y deja márgenes iguales a izquierda y derecha -->
+      <div class="container">
+        
+        <!-- 'navbar-brand': estilo especial para el nombre o logo de tu sitio -->
+        <a class="navbar-brand" href="#">Mi Sitio</a>
+
+        <!-- Botón hamburguesa: solo aparece en pantallas pequeñas -->
+        <!-- 'data-bs-toggle' y 'data-bs-target' le dicen al JavaScript de Bootstrap qué menú abrir al hacer clic -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Contenedor colapsable: el 'id' debe coincidir exactamente con el 'data-bs-target' de arriba -->
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <!-- 'navbar-nav': quita los puntos de la lista y alinea los enlaces -->
+          <!-- 'ms-auto': (Margin Start Auto) empuja los enlaces hacia la derecha -->
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#articulos">Artículos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#tarjetas">Tarjetas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contacto">Contacto</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN (Contenido principal de la página)                            -->
+  <!-- ===================================================================== -->
+  <!-- 'container': mantiene todo alineado al centro -->
+  <!-- 'my-5': (Margin Y = arriba y abajo) agrega espacio exterior arriba y abajo de 3rem -->
+  <main class="container my-5">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECCIÓN A: ARTICLE (Contenido independiente o destacado)            -->
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 'mb-5': (Margin Bottom) deja un espacio grande debajo de esta sección -->
+    <section id="articulos" class="mb-5">
+      <!-- 'p-4': (Padding) espacio interno en los 4 lados -->
+      <!-- 'bg-white': fondo blanco | 'rounded': esquinas redondeadas | 'border': borde gris fino -->
+      <article class="p-4 bg-white rounded border">
+        <!-- 'h4': hace que visualmente tenga el tamaño de un h4 aunque semánticamente sea h2 -->
+        <h2 class="h4">Título del Artículo</h2>
+        <!-- 'text-muted': pinta el texto de un gris suave para información secundaria -->
+        <p class="text-muted small">Publicado el 7 de diciembre</p>
+        <!-- 'mb-0': elimina el margen inferior por defecto del último párrafo -->
+        <p class="mb-0">
+          Este es un bloque semántico article estilizado con utilidades básicas de fondo, relleno y borde.
+        </p>
+      </article>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECCIÓN B: TARJETAS EN REJILLA (Cards + Grid System)                -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="tarjetas" class="mb-5">
+      <h2 class="h4 mb-3">Tarjetas</h2>
+
+      <!-- SISTEMA DE REJILLA (GRID): -->
+      <!-- 'row': crea una fila obligatoria para meter columnas dentro. Bootstrap divide cada fila en 12 espacios -->
+      <!-- 'g-3': (Gutter) agrega separación uniforme entre las columnas -->
+      <div class="row g-3">
+
+        <!-- COLUMNA 1: -->
+        <!-- 'col-md-4': en celular ocupa los 12 espacios (ancho completo). En pantallas medianas (md) o mayores ocupa 4 de 12 (es decir, caben 3 tarjetas por fila: 4+4+4=12) -->
+        <div class="col-md-4">
+          <!-- 'card': componente tarjeta (trae borde y fondo blanco por defecto) -->
+          <!-- 'h-100': (Height 100%) obliga a que todas las tarjetas de la fila midan lo mismo de alto -->
+          <div class="card h-100">
+            <!-- 'card-body': aplica el margen interno correcto dentro de la tarjeta -->
+            <div class="card-body">
+              <h3 class="card-title h5">Tarjeta 1</h3>
+              <p class="card-text">Contenido breve de la primera tarjeta.</p>
+              <!-- 'btn': base de botón | 'btn-primary': color principal (azul) | 'btn-sm': tamaño pequeño -->
+              <a href="#" class="btn btn-primary btn-sm">Acción</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA 2 -->
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="card-title h5">Tarjeta 2</h3>
+              <p class="card-text">Contenido breve de la segunda tarjeta.</p>
+              <a href="#" class="btn btn-outline-primary btn-sm">Acción</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA 3 -->
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="card-title h5">Tarjeta 3</h3>
+              <p class="card-text">Contenido breve de la tercera tarjeta.</p>
+              <a href="#" class="btn btn-secondary btn-sm">Acción</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECCIÓN C: FORMULARIO                                               -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="contacto">
+      <h2 class="h4 mb-3">Formulario</h2>
+
+      <form class="p-4 bg-white rounded border">
+        
+        <!-- Campo de texto -->
+        <div class="mb-3">
+          <!-- 'form-label': da el espaciado correcto a la etiqueta sobre el input -->
+          <label for="nombre" class="form-label">Nombre</label>
+          <!-- 'form-control': clase OBLIGATORIA en inputs, selects y textareas para que ocupen 100% de ancho, tengan bordes redondeados y efecto al hacer clic -->
+          <input type="text" class="form-control" id="nombre" placeholder="Tu nombre" required>
+        </div>
+
+        <!-- Campo de correo -->
+        <div class="mb-3">
+          <label for="correo" class="form-label">Correo electrónico</label>
+          <input type="email" class="form-control" id="correo" placeholder="nombre@ejemplo.com" required>
+        </div>
+
+        <!-- Lista desplegable -->
+        <div class="mb-3">
+          <label for="motivo" class="form-label">Motivo</label>
+          <!-- 'form-select': clase específica para etiquetas <select> -->
+          <select class="form-select" id="motivo">
+            <option selected>Selecciona una opción</option>
+            <option value="1">Consulta</option>
+            <option value="2">Soporte</option>
+          </select>
+        </div>
+
+        <!-- Área de texto -->
+        <div class="mb-3">
+          <label for="mensaje" class="form-label">Mensaje</label>
+          <textarea class="form-control" id="mensaje" rows="3"></textarea>
+        </div>
+
+        <!-- Botón de envío -->
+        <button type="submit" class="btn btn-success">Enviar</button>
+
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. FOOTER (Pie de página)                                             -->
+  <!-- ===================================================================== -->
+  <!-- 'bg-dark text-white': fondo oscuro y letra blanca -->
+  <!-- 'py-3': (Padding Y) espacio interno arriba y abajo -->
+  <!-- 'text-center': centra el texto horizontalmente -->
+  <footer class="bg-dark text-white py-3 text-center">
+    <div class="container">
+      <small>Pie de página limpio — 2026</small>
+    </div>
+  </footer>
+
+  <!-- 2. ENLACE AL JAVASCRIPT DE BOOTSTRAP (JS) -->
+  <!-- Debe ir siempre justo antes de cerrar </body>. Sin esto, el menú hamburguesa en celular no abre -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

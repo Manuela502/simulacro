@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <!-- Obligatorio para que Bootstrap adapta el diseño a celulares y tabletas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estructura Base Bootstrap</title>
+
+    <!-- 1. ENLACE A LOS ESTILOS DE BOOTSTRAP (CSS) -->
+    <!-- Esto descarga todas las clases visuales (colores, columnas, botones, márgenes) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<!-- 'bg-light' pone un fondo gris muy suave a toda la página -->
+
+<body class="bg-light">
+
+    <!-- 1. HEADER Y NAV (Barra de navegación superior)                        -->
+
+    <header>
+        <!-- 'navbar': activa el componente barra de navegación de Bootstrap -->
+        <!-- 'navbar-expand-md': hace que en pantallas medianas (md) o grandes se vea horizontal, y en celular se colapse en un botón hamburguesa -->
+        <!-- 'navbar-dark bg-dark': texto claro sobre fondo oscuro -->
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+
+            <!-- 'container': centra el contenido y deja márgenes iguales a izquierda y derecha -->
+            <div class="container">
+
+                <!-- 'navbar-brand': estilo especial para el nombre o logo de tu sitio -->
+                <a class="navbar-brand" href="#">Cowork</a>
+
+                <!-- Botón hamburguesa: solo aparece en pantallas pequeñas -->
+                <!-- 'data-bs-toggle' y 'data-bs-target' le dicen al JavaScript de Bootstrap qué menú abrir al hacer clic -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Contenedor colapsable: el 'id' debe coincidir exactamente con el 'data-bs-target' de arriba -->
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <!-- 'navbar-nav': quita los puntos de la lista y alinea los enlaces -->
+                    <!-- 'ms-auto': (Margin Start Auto) empuja los enlaces hacia la derecha -->
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#Inicio">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">Nosotros</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#space">Espacios</a>
+                        </li>
+                        <li>
+                            <a class="nav-link" href="#preguntas">Preguntas</a>
+                        </li>
+                        <li>
+                            <a class="nav-link" href="#opinion">Opiniones</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main class="container my-5">
+
+
+        <section id="Inicio" class="mb-5">
+            <!-- 'p-4': (Padding) espacio interno en los 4 lados -->
+            <!-- 'bg-white': fondo blanco | 'rounded': esquinas redondeadas | 'border': borde gris fino -->
+            <article class="p-4 bg-white rounded border">
+                <!-- 'h4': hace que visualmente tenga el tamaño de un h4 aunque semánticamente sea h2 -->
+                <h1>Espacios que impulsan tu forma de trabajar</h1>
+                <!-- 'mb-0': elimina el margen inferior por defecto del último párrafo -->
+                <p class="mb-0">
+                    Escritorios, oficinas y salas listas para que tu equipo se concentre, se reúna y crezca
+                    sin preocuparse por nada más.
+                </p>
+            </article>
+        </section>
+
+        <!--FORMULARIO                                               -->
+
+        <section id="space" class="mb-5">
+            <h2 class="h4 mb-3">Formulario</h2>
+
+            <form class="p-4 bg-white rounded border">
+
+                <!-- Campo de correo -->
+                <div class="mb-3">
+                    <label for="correo" class="form-label">Correo electrónico</label>
+                    <input type="email" class="form-control" id="correo" placeholder="nombre@ejemplo.com" required>
+                </div>
+
+
+                <!-- Botón de envío -->
+                <button type="submit" class="btn btn-success">Reservar visita</button>
+
+            </form>
+        </section>
+
+
+        <!-- ------------------------------------------------------------------- -->
+        <section id="about" class="mb-5">
+            <h2 class="h4 mb-3">Un lugar pensado para concentrarte y conectar</h2>
+            <p>Tenemos tres sedes en El Poblado, Laureles y Envigado con internet de fibra, café de
+                origen y comunidad. Llegas con tu portátil y nosotros nos encargamos del resto.</p>
+            <a href="#space">Ver espacios</a>
+        </section>
+
+        <section id="space" class="mb-5">
+            <h2>Planes para cada etapa de tu equipo</h2>
+            <p>Freelancers, startups y equipos remotos ya trabajan con nosotros todos los días.</p>
+
+            <img src="./img/personas-trabajando-en-una-reunion-1168x652.webp" class="img-fluid mb-5" alt="">
+
+            <div class="row g-3">
+
+                <!-- COLUMNA 1: -->
+                <!-- 'col-md-4': en celular ocupa los 12 espacios (ancho completo). En pantallas medianas (md) o mayores ocupa 4 de 12 (es decir, caben 3 tarjetas por fila: 4+4+4=12) -->
+                <div class="col-md-4">
+                    <!-- 'card': componente tarjeta (trae borde y fondo blanco por defecto) -->
+                    <!-- 'h-100': (Height 100%) obliga a que todas las tarjetas de la fila midan lo mismo de alto -->
+                    <div class="card h-100">
+                        <!-- 'card-body': aplica el margen interno correcto dentro de la tarjeta -->
+                        <div class="card-body">
+                            <h3 class="card-title h5">Escritorio Flexible</h3>
+                            <p class="card-text">Elige cualquier puesto libre y trabaja el día que quieras.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA 2 -->
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Oficina Privada</h3>
+                            <p class="card-text">Un espacio cerrado para tu equipo, con llave y mobiliario incluido.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA 3 -->
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Salas de reunión</h3>
+                            <p class="card-text">Resérvalas por horas, con pantalla y videollamada listas.</p>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="preguntas" class="mb-5">
+            <h3>Preguntas frecuentes</h3>
+
+            <div class="col- g-3">
+
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title h5">¿Puedo visitar antes de pagar?</h3>
+                        <p class="card-text">Sí. Reserva una visita gratis y trabaja un día completo
+                            con nosotros.</p>
+                    </div>
+                </div>
+                <div class="col- g-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">¿Qué incluye la membresía? </h3>
+                            <p class="card-text">Internet, café, impresión básica, lockers y acceso a
+                                eventos de la comunidad.</p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col- g-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">¿Puedo cambiar de plan?</h3>
+                            <p class="card-text">Claro. Puedes subir o bajar de plan cada mes sin penalidad.</p>
+
+                        </div>
+                    </div>
+                </div>
+
+        </section>
+
+        <section class="mb-5">
+            <h3>¿Quieres conocer Altura?</h3>
+            <p>Suscríbete a nuestro boletín y recibe eventos,
+                promociones y novedades de la comunidad.</p>
+            <a href="#space">Suscribirme</a>
+        </section>
+
+        <section>
+            <h4>Lo que dice nuestra comunidad</h4>
+            <div class="col- g-3">
+
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Laura Mejía, Diseñadora freelance</h3>
+                        <p class="card-text">"Desde que trabajo en Altura soy el doble de
+                            productiva. Y el café es buenísimo."</p>
+                    </div>
+                </div>
+                <div class="col- g-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Andrés Cardona, CEO de una startup</h3>
+                            <p class="card-text">"Pasamos de tres a doce personas sin cambiar de
+                                oficina. Crecieron con nosotros."</p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col- g-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Sofía Rendón, Desarrolladora remota</h3>
+                            <p class="card-text">"Encontré una comunidad increíble. Ya no
+                                trabajo sola desde la casa."</p>
+                        </div>
+                    </div>
+                </div>
+
+
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white py-3 text-center">
+        <div class="container">
+            <small>© 2026 Altura Cowork. Todos los derechos reservados.</small>
+            <a href="#about">Nosotros</a>
+            <a href="#space">Espacios</a>
+            <a href="#opinion">Opiniones</a>
+            <a href="#Inicio">Volver arriba</a>
+        </div>
+    </footer>
+
+   
+</body>
+
+</html>
